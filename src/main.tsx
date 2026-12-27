@@ -1,43 +1,35 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { processBatch } from './core'
-import { indiaYear } from './utils/year'
+import { Header, Hero, FormatGuide, Footer } from './components/Page'
+import { InputPanel } from './components/InputPanel'
+import { Results } from './components/Results'
+import { Icon } from './components/Icon'
 import type { Row } from './types'
 import './style.css'
 
-// Temporary manual test harness. Replace when the visual reference arrives.
-function Harness() {
-  const [rows, setRows] = useState<Row[] | null>(null)
+function App() {
+  const [rows, setRows] = useState<Row[]>([])
   return (
-    <main className="p-4">
-      <p>Format check only. Registration is never verified.</p>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault()
-          const text = new FormData(event.currentTarget).get('input')
-          setRows(processBatch(String(text ?? ''), indiaYear(new Date())))
-        }}
-      >
-        <label htmlFor="input">One CIN or LLPIN per line</label>
-        <textarea
-          id="input"
-          name="input"
-          rows={5}
-          spellCheck={false}
-          className="block border w-full"
-          onChange={() => setRows(null)}
-        />
-        <button className="border p-1">Run check</button>
-      </form>
-      {rows && (
-        <output>
-          {rows.length} entries. Showing up to 100.
-          <pre className="whitespace-pre-wrap">
-            {JSON.stringify(rows.slice(0, 100), null, 2)}
-          </pre>
-        </output>
-      )}
-    </main>
+    <div id="top">
+      <a href="#ids" className="skip">
+        Skip to checker
+      </a>
+      <Header />
+      <main>
+        <Hero />
+        <div className="wrap workspace">
+          <InputPanel onResults={setRows} />
+          <p className="notice">
+            <Icon name="info" size={17} />
+            Format validation only. Company registration and current corporate
+            status are not independently verified.
+          </p>
+          {rows.length > 0 && <Results rows={rows} />}
+          <FormatGuide />
+        </div>
+      </main>
+      <Footer />
+    </div>
   )
 }
-createRoot(document.getElementById('root')!).render(<Harness />)
+createRoot(document.getElementById('root')!).render(<App />)

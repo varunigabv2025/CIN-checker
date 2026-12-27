@@ -1,8 +1,19 @@
 # CIN-checker
 
-## FileSure assignment • CIN and LLPIN checker
+## CIN and LLPIN format checker
 
-A browser-only TypeScript engine with a temporary React form to inspect JSON. No external services, sign-in or persistent storage. The form previews 100 rows. The engine returns every nonblank row.
+A client-side React application for checking Indian corporate identifiers in batches. Built as an independent internship assignment. No sign-in, remote lookups, analytics or server storage.
+
+## Review the interface
+
+- Paste one CIN or LLPIN per line or use **Load Sample** to replace the editor with eight examples. Choose **Validate Identifiers** or press Ctrl/Command + Enter. Clear removes the input and results.
+- Review totals for the full batch. Warnings and duplicate counts overlap with validity counts. The first occurrence is excluded from the duplicate count.
+- Search, combine filters and move through 20 results per page. Company and LLP filters include only valid formats. Choose Unconfirmed for invalid entries.
+- Open Details to compare the original and normalized text, find all issues and inspect decoded CIN segments. The table switches to compact records on narrow screens.
+- Copy results or download CSV for all filtered matches, including other pages. CSV quotes text and prefixes potentially executable or numeric text with an apostrophe. Some spreadsheet readers display this marker. Import code columns as text. Clipboard restrictions may require using the download instead.
+- The Format Guide includes primary sources. Opening a reference link is optional. The app bundles its font, icons and skyline locally.
+
+Format validation only. Company registration and current corporate status are not independently verified.
 
 ## Run locally
 
@@ -42,7 +53,7 @@ Read the CIN left to right as U / 74140 / DL / 2015 / OPC / 284935. Fixed positi
 - src/types/index.ts defines the result. On failed checks entity is only a routing guess. details is available exclusively for a passing CIN.
 - src/data contains code labels. Read [research](docs/research.md) before adding codes or changing year policy.
 - src/utils/year.ts supplies the Indian calendar year. Tests pass a fixed year so they still work next January.
-- src/main.tsx is a manual test form. src/components is reserved for the future design. See [architecture](docs/architecture.md).
+- src/main.tsx connects reusable components in src/components. The results and export utilities live in src/utils. See [architecture](docs/architecture.md).
 - tests covers the exported functions and batch behaviour. ai-chats is reserved for actual exports.
 
 A valid format does not establish identity, active status or current listing. Confirm with MCA when an actual registration matters.
