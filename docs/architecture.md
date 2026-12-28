@@ -23,4 +23,8 @@ Updated README.md, index.html, src/main.tsx, src/style.css, docs/architecture.md
 
 Added src/components/{Page,Icon,InputPanel,Results,ResultsTable,ResultDetails}.tsx, src/utils/{results,export}.ts, tests/frontend.test.ts and src/assets/{skyline.webp,manrope-latin-wght-normal.woff2,Manrope-LICENSE.txt}. Page contains Header, Hero, FormatGuide and Footer. Results includes the filters, summary cards and export actions.
 
-Core, mappings, types, year utility, research notes and previous tests remain unchanged.
+The core and UI share line splitting. The year utility supplies the current Indian year. The lower limit in core/cin.ts is a checker policy.
+
+The editor and batch processor use splitLines and isNonblank in core/batch.ts to agree on Windows, Unix and CR-only input. Blank means spaces or tabs only, including an empty string. Unicode whitespace stays visible to the validator. The original line excludes the separator.
+
+The UI derives format text through utils/results.ts. Both the table and utils/export.ts use formatLabel. A warning on an otherwise accepted structure triggers review. Duplicate metadata has its own indicator. ExportActions ignores completion messages from older copy attempts when the matching rows change. An OS clipboard write already in progress cannot be cancelled.

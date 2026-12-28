@@ -8,7 +8,7 @@ import type { Row } from './types'
 import './style.css'
 
 function App() {
-  const [rows, setRows] = useState<Row[]>([])
+  const [rows, setRows] = useState<Row[] | null>(null)
   return (
     <div id="top">
       <a href="#ids" className="skip">
@@ -24,7 +24,7 @@ function App() {
             Format validation only. Company registration and current corporate
             status are not independently verified.
           </p>
-          {rows.length > 0 && <Results rows={rows} />}
+          {rows && <Results rows={rows} />}
           <FormatGuide />
         </div>
       </main>

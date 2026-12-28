@@ -1,5 +1,5 @@
 import type { Row } from '../types'
-import { fields, entityLabel } from './results'
+import { fields, entityLabel, formatLabel } from './results'
 
 // CSV has no text type. Protect formula prefixes, including after invisible
 // characters, and mark numeric codes explicitly as spreadsheet text.
@@ -39,7 +39,7 @@ export function toCSV(rows: Row[]) {
         r.lineNumber,
         r.original,
         r.normalized,
-        r.formatValid ? 'Valid' : 'Invalid',
+        formatLabel(r),
         entityLabel(r),
         ...fields(r),
         d?.industryCode ?? '',

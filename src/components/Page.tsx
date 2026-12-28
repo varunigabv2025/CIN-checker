@@ -30,13 +30,35 @@ export function Header() {
     <header>
       <div className="wrap flex items-center justify-between">
         <a className="brand" href="#top" aria-label="CIN Checker home">
-          <svg width="36" height="40" viewBox="0 0 36 40" fill="none" aria-hidden="true">
-            <path d="M18 1 34 7v10c0 10-7 17-16 22C9 34 2 27 2 17V7L18 1Z" fill="currentColor" />
-            <path d="M18 5 30 9.5v7.6C30 25 24 31 18 34.7 12 31 6 25 6 17.1V9.5Z" fill="#071927" />
-            <path d="M10 18v-5l4-1.5V21zm6 4V11l4-1.5V18z" fill="currentColor" />
-            <path d="m10 21 6 5 11-13" stroke="white" strokeWidth="3" strokeLinejoin="round" />
+          <svg
+            width="36"
+            height="40"
+            viewBox="0 0 36 40"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M18 1 34 7v10c0 10-7 17-16 22C9 34 2 27 2 17V7L18 1Z"
+              fill="currentColor"
+            />
+            <path
+              d="M18 5 30 9.5v7.6C30 25 24 31 18 34.7 12 31 6 25 6 17.1V9.5Z"
+              fill="#071927"
+            />
+            <path
+              d="M10 18v-5l4-1.5V21zm6 4V11l4-1.5V18z"
+              fill="currentColor"
+            />
+            <path
+              d="m10 21 6 5 11-13"
+              stroke="white"
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
           </svg>
-          <span><strong>CIN</strong> Checker</span>
+          <span>
+            <strong>CIN</strong> Checker
+          </span>
         </a>
         <nav aria-label="Main">
           {Object.entries({
@@ -82,8 +104,8 @@ const sources = [
     'https://des.delhi.gov.in/sites/default/files/DES/generic_multiple_files/asi_instruction_manual_1.pdf#page=24',
   ],
   [
-    'MCA · LLP registrations',
-    'https://www.mca.gov.in/Ministry/pdf/List%20of%20LLPs-2009.pdf#page=1',
+    'NSWS · LLPIN example',
+    'https://www.nsws.gov.in/s3fs/2022-05/Fill%20Common%20Registration%20Form.pdf#page=8',
   ],
   [
     'CAG · Annexure XXII',
@@ -139,11 +161,15 @@ export function FormatGuide() {
           Validation limits and sources <Icon name="down" />
         </summary>
         <p>
-          The checker tests structure and accepts years from 1850 through the
-          current Indian calendar year as a plausibility rule. Unknown or
-          disputed reference codes can pass format checks with warnings. The
-          industry and registration digits are checked for shape only. For
-          current records, use the{' '}
+          This checker accepts years from 1850 through the current Indian
+          calendar year. The 1850 cutoff is a local plausibility check. No
+          official MCA minimum was established. Unknown or
+          disputed reference codes can pass format checks with warnings. “Needs
+          review” means a code is missing, uncertain or disputed in the local
+          references. The sample includes synthetic examples. Some MCA documents
+          may restrict access outside their portal. The industry and
+          registration digits are checked for shape only. For current records,
+          use the{' '}
           <a
             href="https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/company-llp-name-search.html"
             target="_blank"

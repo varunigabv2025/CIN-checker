@@ -495,6 +495,27 @@ footer a {
   min-width: 0;
   font-weight: 500;
 }
+.review-note {
+  color: #ffd089;
+  font-size: 14px;
+  margin: 0 0 15px;
+}
+.review {
+  display: block;
+  line-height: 1.45;
+}
+.review svg {
+  display: inline;
+  margin-right: 4px;
+  vertical-align: text-bottom;
+}
+.detail h3 {
+  font-size: 15px;
+}
+.filters label:has(input[type='checkbox']) {
+  min-height: 36px;
+  cursor: pointer;
+}
 .filters input[type='checkbox'] {
   width: 17px;
   height: 17px;
@@ -509,7 +530,8 @@ footer a {
 .search input:focus-visible {
   outline-offset: 2px;
 }
-summary:focus-visible, nav a:focus-visible {
+summary:focus-visible,
+nav a:focus-visible {
   outline-offset: -3px;
 }
 @media (min-width: 1001px) {
@@ -518,7 +540,8 @@ summary:focus-visible, nav a:focus-visible {
     grid-template-columns: minmax(200px, 1fr) auto auto auto auto;
     gap: 14px;
   }
-  .filters select, .search {
+  .filters select,
+  .search {
     min-height: 40px;
     padding: 8px 13px;
   }
@@ -545,7 +568,8 @@ summary:focus-visible, nav a:focus-visible {
   .panel {
     padding-block: 16px;
   }
-  textarea, .gutter {
+  textarea,
+  .gutter {
     height: 96px;
   }
 }
@@ -670,7 +694,6 @@ td span {
   font-size: 14px;
 }
 @media (max-width: 1100px) {
-
   .stats > div {
     padding: 13px;
   }
@@ -832,7 +855,6 @@ td span {
   }
 }
 @media (max-width: 550px) {
-
   .hero .wrap {
     padding: 24px 0 55px;
   }
@@ -840,7 +862,7 @@ td span {
     background-position: 67% top;
   }
   .hero:after {
-    background: linear-gradient(90deg, #031627bf, #0316273a);
+    background: linear-gradient(90deg, #031627bf, #03162774);
   }
   .hero p {
     font-size: 14px;
@@ -884,7 +906,7 @@ td span {
   }
   textarea {
     font-size: 16px;
-    padding-inline: 9px;
+    padding-inline: 7px;
   }
   .gutter {
     width: 38px;
@@ -893,6 +915,14 @@ td span {
   .notice {
     font-size: 12px;
     margin-top: 15px;
+  }
+  .actions button,
+  .filters .link,
+  .filters select,
+  .filters label:has(input[type='checkbox']),
+  .toggle,
+  .pagination button {
+    min-height: 44px;
   }
   .actions button {
     font-size: 13px;

@@ -58,3 +58,19 @@ Research date 27 December 2026. A passing result concerns the supplied character
 | UR | Uttarakhand | [U40109UR2001SGC025867](<https://cdnbbsr.s3waas.gov.in/s303412aef4dcdee4f934f7bf599f89783/uploads/2025/05/20250505219647380.pdf#page=3>) |
 | UT | Uttarakhand | Secondary guide only |
 | WB | West Bengal | [U45400WB2007PTC114961](<https://efiling.nclt.gov.in/nclt/public/order_view.php?path=L0VmaWxlX0RvY3VtZW50L25jbHRkb2MvY2FzZWRvYy8xOTA4MTM0MDM4MTIyMDIxLzA0L09yZGVyLUNoYWxsZW5nZS8wNF9vcmRlci1DaGFsbGFuZ2VfMDA0XzE3MDMwNjY5MzcxOTExMzI0NzQ3NjU4MmJkMzljNTA2ZS5wZGY%3D#page=3>) |
+
+## Audit follow-up
+
+The [MoSPI ASI manual, 2023–24](https://mospi.gov.in/sites/default/files/asi_results/Instruction-Manual-2023-24.pdf#page=23) also describes the segments and NIC-2004 context. Keep the original five digits. This reference alone cannot establish whether a particular industry code was allocated.
+
+The audit could not retrieve every document directly. In particular, the Assam annual return link returned 404, the MCA links returned 403 and the FIU response did not contain the manual. Treat those as provenance with access limitations. See the access results in [the audit](final-audit.md). An indexed example alone cannot settle a complete code list.
+
+For U12345ZZ2020XYZ000123, the two unknown codes lead to **Valid format — Needs review**. Neither label can be supplied from the local tables. A syntactically wrong segment still produces an error.
+
+## Targeted source recheck
+
+The Supreme Court judgment above at paragraph 15.16 discusses the 1850 Joint Stock Companies legislation. It establishes historical context. Neither that paragraph nor the CIN field descriptions examined establish a minimum year for an MCA identifier. The four-digit year is structural. The range 1850 through the current year in India is a separate local policy. A structurally correct pre-1850 year fails this check and requires independent review. No change was made to acceptance criteria.
+
+- [Maharashtra ASI instructions 2024–25, page 25](https://mahaces.maharashtra.gov.in/files/survey/ASI%20Manual%202024-25.pdf#page=25) confirm the six fields and distinguish FLC and FTC. [FIU reports manual, page 70](https://fiuindia.gov.in/pdfs/quicklinks/User_Manual_Reports_FINGate_Portal.pdf#page=70) was accessible without www. Its FLC meaning conflicts with ASI. The checker leaves FLC unresolved. FTC retains the broad foreign-linked private label without claiming a precise legal relationship.
+- [National Single Window System guide, page 8](https://www.nsws.gov.in/s3fs/2022-05/Fill%20Common%20Registration%20Form.pdf#page=8) illustrates LLPIN with AAB-4321. This replaces the blocked MCA list in the on-page guide. The example supports the display convention only.
+- A fresh check of the example links found direct text for DD and TS among others. The DN and UR documents returned PDFs without extractable exact hits. CT, OR, TG, PN and TZ probes returned 503. No exhaustive allocation list or date-based equivalence was established. CG, UT and SK remain secondary-only. Keep the raw codes, warnings and recorded geography. The Assam reference remains inaccessible.

@@ -26,7 +26,7 @@ export function IdentifierBreakdown({ row }: { row: Row }) {
   ]
   return (
     <section>
-      <h4>CIN breakdown</h4>
+      <h3>CIN breakdown</h3>
       <dl className="parts">
         {parts.map(([name, code, label]) => (
           <div key={name}>

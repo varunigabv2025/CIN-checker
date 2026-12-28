@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react'
 import type { Row } from '../types'
-import { entityLabel, fields } from '../utils/results'
+import { entityLabel, fields, formatLabel } from '../utils/results'
 import { Icon } from './Icon'
 import { ResultDetails } from './ResultDetails'
 const columns = [
@@ -31,6 +31,7 @@ export function ResultsTable({ rows }: { rows: Row[] }) {
         {rows.map((row) => {
           const n = row.lineNumber
           const expanded = open === n
+          const review = row.formatValid && row.warnings.length > 0
           return (
             <Fragment key={n}>
               <tr className="entry">
@@ -42,12 +43,18 @@ export function ResultsTable({ rows }: { rows: Row[] }) {
                   )}
                 </td>
                 <td data-label="Format">
-                  <span className={row.formatValid ? 'good' : 'bad'}>
+                  <span
+                    className={
+                      review ? 'warn review' : row.formatValid ? 'good' : 'bad'
+                    }
+                  >
                     <Icon
-                      name={row.formatValid ? 'check' : 'error'}
+                      name={
+                        review ? 'warn' : row.formatValid ? 'check' : 'error'
+                      }
                       size={15}
                     />
-                    {row.formatValid ? 'Valid' : 'Invalid'}
+                    {formatLabel(row)}
                   </span>
                   {row.warnings.length > 0 && (
                     <small className="warn">
@@ -67,6 +74,7 @@ export function ResultsTable({ rows }: { rows: Row[] }) {
                     className="toggle"
                     aria-label={'Details for line ' + n}
                     aria-expanded={expanded}
+                    aria-controls={expanded ? 'details-' + n : undefined}
                     onClick={() => setOpen(expanded ? null : n)}
                   >
                     <span>Details</span>
@@ -75,7 +83,7 @@ export function ResultsTable({ rows }: { rows: Row[] }) {
                 </td>
               </tr>
               {expanded && (
-                <tr className="expanded">
+                <tr id={'details-' + n} className="expanded">
                   <td colSpan={9}>
                     <ResultDetails row={row} />
                   </td>

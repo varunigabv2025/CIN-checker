@@ -1,5 +1,6 @@
 import { useRef, useState, useMemo } from 'react'
 import { Icon } from './Icon'
+import { isNonblank, splitLines } from '../core/batch'
 import { processBatch } from '../core'
 import { indiaYear } from '../utils/year'
 import type { Row } from '../types'
@@ -17,21 +18,21 @@ const sample = [
 export function InputPanel({
   onResults,
 }: {
-  onResults: (rows: Row[]) => void
+  onResults: (rows: Row[] | null) => void
 }) {
   const [value, setValue] = useState('')
   const [empty, setEmpty] = useState(false)
   const input = useRef<HTMLTextAreaElement>(null)
-  const lines = useMemo(() => value.split('\n'), [value])
+  const lines = useMemo(() => splitLines(value), [value])
   const count = useMemo(
-    () => lines.filter((line) => /[^ \t]/.test(line)).length,
+    () => lines.filter(isNonblank).length,
     [lines],
   )
   const [first, setFirst] = useState(0)
   function edit(text: string) {
     setEmpty(false)
     setValue(text)
-    onResults([])
+    onResults(null)
   }
   function replace(text: string) {
     edit(text)
@@ -42,7 +43,7 @@ export function InputPanel({
   function validate() {
     const rows = processBatch(value, indiaYear(new Date()))
     setEmpty(!rows.length)
-    onResults(rows)
+    onResults(rows.length ? rows : null)
     if (!rows.length) input.current?.focus()
   }
   return (
@@ -84,7 +85,7 @@ export function InputPanel({
         <div aria-hidden="true" className="gutter">
           <div style={{ transform: 'translateY(-' + (first % 26) + 'px)' }}>
             {Array.from({ length: 9 }, (_, i) => Math.floor(first / 26) + 1 + i)
-              .filter((n) => n <= Math.max(3, lines.length))
+              .filter((n) => n <= (value ? lines.length : 3))
               .join('\n')}
           </div>
         </div>

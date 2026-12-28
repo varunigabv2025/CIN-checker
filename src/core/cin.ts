@@ -9,6 +9,7 @@ import type {
 } from '../types'
 import { inputErrors, normalizeInput } from './input'
 
+// Local plausibility policy. No official minimum CIN year was established.
 export const MIN_YEAR = 1850
 
 function segments(value: string) {
@@ -95,7 +96,7 @@ export function validateCIN(original: string, currentYear: number): Result {
   else if (Number(f.year) < MIN_YEAR || Number(f.year) > currentYear)
     errors.push({
       code: 'YEAR_RANGE',
-      message: `Expected incorporation year from ${MIN_YEAR} through ${currentYear}.`,
+      message: `This checker accepts years from ${MIN_YEAR} through ${currentYear}. The lower limit is a local policy. Check earlier records with MCA.`,
     })
 
   if (!/^[A-Z]{3}$/.test(f.companyTypeCode))

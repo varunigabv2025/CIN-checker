@@ -45,12 +45,15 @@ export function detectDuplicate(
   return null
 }
 
+export const splitLines = (text: string) => text.split(/\r\n|\r|\n/)
+export const isNonblank = (line: string) => /[^ \t]/.test(line)
+
 export function processBatch(text: string, currentYear: number): Row[] {
   const rows: Row[] = []
   const seen = new Map<string, number>()
-  const lines = text.split(/\r\n|\r|\n/)
+  const lines = splitLines(text)
   for (const [index, original] of lines.entries()) {
-    if (/^[ \t]*$/.test(original)) continue
+    if (!isNonblank(original)) continue
     const lineNumber = index + 1
     const result = validateIdentifier(original, currentYear)
     const duplicateOf = detectDuplicate(seen, result.normalized, lineNumber)

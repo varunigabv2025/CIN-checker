@@ -88,12 +88,21 @@ function ResultsFilters({
 }
 function ExportActions({ rows }: { rows: Row[] }) {
   const [message, setMessage] = useState('')
-  useEffect(() => setMessage(''), [rows])
+  const request = useRef(0)
+  useEffect(() => {
+    setMessage('')
+    return () => {
+      request.current++
+    }
+  }, [rows])
   async function copy() {
+    const current = ++request.current
+    setMessage('')
     const text = toCSV(rows)
     try {
       await navigator.clipboard.writeText(text)
     } catch {
+      if (current !== request.current) return
       const focus = document.activeElement
       const box = document.createElement('textarea')
       box.value = text
@@ -113,6 +122,7 @@ function ExportActions({ rows }: { rows: Row[] }) {
         return
       }
     }
+    if (current !== request.current) return
     setMessage('Copied ' + rows.length + ' matching entries as CSV.')
   }
   return (
@@ -165,6 +175,12 @@ export function Results({ rows }: { rows: Row[] }) {
         <ExportActions rows={matches} />
       </div>
       <SummaryCards counts={counts} />
+      {rows.some((r) => r.formatValid && r.warnings.length > 0) && (
+        <p className="review-note">
+          Valid formats include entries marked “Needs review”. Check their codes
+          in Details before relying on them.
+        </p>
+      )}
       <ResultsFilters
         value={filters}
         change={(f) => {

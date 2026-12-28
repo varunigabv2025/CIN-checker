@@ -28,6 +28,10 @@ export function summarize(rows: Row[]) {
     rows.filter((r) => r.duplicateOf !== null).length,
   ]
 }
+export function formatLabel(row: Row) {
+  if (!row.formatValid) return 'Invalid'
+  return row.warnings.length ? 'Valid format — Needs review' : 'Valid'
+}
 export function entityLabel(row: Row) {
   return row.formatValid ? row.entity : 'Unconfirmed'
 }
